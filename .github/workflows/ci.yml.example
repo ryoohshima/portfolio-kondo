@@ -34,8 +34,7 @@ jobs:
           node-version-file: .node-version
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      # Biome 採用時は biome ci（無改変で整形・lint・import 順を一括検査）。未採用なら pnpm lint に置換
-      - run: pnpm exec biome ci .
+      - run: pnpm lint
 
   typecheck:
     runs-on: ubuntu-latest

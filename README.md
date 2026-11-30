@@ -18,13 +18,14 @@ pnpm dev
 `.env.example` は将来の接続用テンプレートです。CMS接続を実装する際に `.env` へコピーし、値を設定します。現時点でCMS通信は発生しません。
 
 ```sh
-pnpm lint       # JS・TS・JSON・CSS等の検査
+pnpm lint       # JS・TSのlintとJS・TS・JSON・CSS等の整形検査
+pnpm format     # JS・TS・JSON・CSS等を整形
 pnpm typecheck  # Astroを含む型検査
 pnpm build      # 型検査後にdist/へ静的生成
 pnpm preview    # 生成結果をローカル確認
 ```
 
-BiomeではAstroファイルの検査を行わず、`astro check` で型検査します。自動テストはまだ導入していません。
+OxlintでJS・TSを検査し、Oxfmtで整形します。Astroファイルは対象外とし、`astro check` で型検査します。自動テストはまだ導入していません。
 Cloudflare Pagesはビルドコマンド `pnpm build`、出力先 `dist`、Node.js 26.13.0を設定する想定です。提案ページには `noindex` を付けています。本番サイト実装時にSEO設定を整えます。
 
 ## 提案環境へのデプロイ
@@ -47,7 +48,8 @@ Cloudflare Pagesはビルドコマンド `pnpm build`、出力先 `dist`、Node.
 - `docs/`: プロジェクトの設計・運用資料
 - `tasks/`: 作業記録
 - `.github/`: Issue・PRテンプレート、リポジトリ運用設定
-- `biome.jsonc`: Biomeの検査・整形設定
+- `.oxlintrc.json`: Oxlintの検査設定
+- `.oxfmtrc.json`: Oxfmtの整形設定
 
 `src/` に起動確認ページ、ルートにAstro・TypeScript・miseの設定を配置しています。依存関係は `pnpm-lock.yaml` で固定します。
 GitHub ActionsのCIは依存導入・lint・型検査・ビルドを行う構成です。実際のActions実行はpush後に確認します。Dependabotの自動マージは停止状態を維持しています。

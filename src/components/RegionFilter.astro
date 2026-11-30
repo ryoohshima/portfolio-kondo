@@ -1,0 +1,60 @@
+---
+interface Props { groups: { country: string; regions: string[] }[]; label: string; count: number; }
+const { groups, label, count } = Astro.props;
+---
+<region-filter>
+  <div class="region-controls" hidden>
+    <p class="eyebrow">BROWSE BY REGION</p>
+    <div class="region-options"><button type="button" data-country="" data-region="" aria-pressed="true">すべて</button></div>
+    {groups.map(group => <div class="country-group" role="group" aria-label={`${group.country}の地域`}>
+      <p class="country-name">{group.country}</p>
+      <div class="region-options">{group.regions.map(region => <button type="button" data-country={group.country} data-region={region} aria-pressed="false">{region}</button>)}</div>
+    </div>)}
+  </div>
+  <div class="region-heading"><h2 data-region-heading>すべての地域</h2><p class="meta" role="status" aria-live="polite" aria-atomic="true" data-region-count>{count}件の{label}</p></div>
+  <p class="empty-copy" data-region-empty hidden>この地域の{label}は準備中です。</p>
+  <slot />
+</region-filter>
+<script>
+  class RegionFilter extends HTMLElement {
+    connectedCallback() {
+      const controls = this.querySelector<HTMLElement>(".region-controls");
+      const heading = this.querySelector<HTMLElement>("[data-region-heading]");
+      const count = this.querySelector<HTMLElement>("[data-region-count]");
+      const empty = this.querySelector<HTMLElement>("[data-region-empty]");
+      const items = [...this.querySelectorAll<HTMLElement>("[data-regions]")];
+      const buttons = [...this.querySelectorAll<HTMLButtonElement>("button[data-region]")];
+      if (!controls || !heading || !count) return;
+      const label = count.textContent?.split("件の")[1] ?? "記録";
+      const taggedItems = items.map(item => ({ item, regions: JSON.parse(item.dataset.regions ?? "[]") as string[] }));
+      for (const button of buttons) {
+        button.addEventListener("click", () => {
+          const region = button.dataset.region ?? "";
+          const country = button.dataset.country ?? "";
+          let visible = 0;
+          for (const entry of taggedItems) {
+            entry.item.hidden = region !== "" && (entry.item.dataset.country !== country || !entry.regions.includes(region));
+            if (!entry.item.hidden) visible++;
+          }
+          for (const option of buttons) option.setAttribute("aria-pressed", String(option === button));
+          if (empty) empty.hidden = visible !== 0;
+          heading.textContent = region ? `${country} / ${region}` : "すべての地域";
+          count.textContent = `${visible}件の${label}`;
+        });
+      }
+      controls.hidden = false;
+    }
+  }
+  if (!customElements.get("region-filter")) customElements.define("region-filter", RegionFilter);
+</script>
+<style>
+  region-filter { display: block; }
+  .country-group { border-top: 1px solid var(--line); padding-top: 20px; margin-top: 24px; }
+  .country-name { font-size: 13px; letter-spacing: .08em; }
+  .region-controls { margin-bottom: 40px; }
+  .region-options { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  button { min-height: 44px; padding: 10px 22px; border: 1px solid var(--line); background: transparent; color: var(--muted); font: inherit; font-size: 12px; cursor: pointer; }
+  button:hover, button[aria-pressed="true"] { color: var(--bg); border-color: var(--accent); background: var(--accent); }
+  .region-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--line); margin-bottom: 28px; }
+  h2 { font-family: "Yu Mincho", Georgia, serif; font-size: clamp(24px, 3vw, 32px); }
+</style>

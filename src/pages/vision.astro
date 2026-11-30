@@ -1,0 +1,20 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { reports } from "../data/reports";
+const photo = reports[1];
+---
+<BaseLayout title="Vision">
+  <div class="wrap">
+    <header class="page-heading"><p class="eyebrow">THE REASON TO REPORT</p><h1>Vision</h1><p>取材哲学・目指すもの</p></header>
+    <div class="prose"><h2>戦争とは何か。<br />戦時下で暮らすとは。</h2><p>ウクライナを歩き、見つめ、書く。<br />戦時下の暮らしを伝えるルポルタージュ。</p></div>
+    <figure class="interlude"><img src={photo.image} alt={photo.alt} width="1280" height="670" loading="lazy" /><figcaption class="meta">{photo.location} / {photo.series}</figcaption></figure>
+    <section class="prose" aria-labelledby="statement-heading"><p class="eyebrow">STATEMENT</p><h2 id="statement-heading">見たことを、書く。<br />出会った声を、届ける。</h2><p class="muted">取材哲学の本文は準備中です。</p></section>
+    <nav class="next-links" aria-label="関連ページ"><a class="text-link" href="/reports/">Explore Reports <span aria-hidden="true">↗</span></a><a class="text-link" href="/about/#contact">取材・執筆のご相談 <span aria-hidden="true">↗</span></a></nav>
+  </div>
+</BaseLayout>
+<style>
+  .interlude { margin: 64px auto; width: min(100%, 1000px); }
+  .interlude img { max-height: 540px; object-fit: cover; }
+  figcaption { margin-top: 16px; }
+  @media (max-width: 600px) { .next-links { flex-direction: column; align-items: start; } }
+</style>

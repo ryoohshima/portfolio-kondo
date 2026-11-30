@@ -11,7 +11,8 @@
     "lint": "oxlint --deny-warnings . && pnpm format:check",
     "format": "oxfmt --write \"**/*.{js,mjs,ts,json,jsonc,css}\"",
     "deploy:proposals": "pnpm build && wrangler pages deploy --branch main",
-    "format:check": "oxfmt --check \"**/*.{js,mjs,ts,json,jsonc,css}\""
+    "format:check": "oxfmt --check \"**/*.{js,mjs,ts,json,jsonc,css}\"",
+    "test": "node --test"
   },
   "dependencies": {
     "astro": "7.4.13"

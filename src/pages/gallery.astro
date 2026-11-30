@@ -1,0 +1,9 @@
+---
+import RegionFilter from "../components/RegionFilter.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PhotoArchive from "../components/PhotoArchive.astro";
+import { reports, regionGroups } from "../data/reports";
+---
+<BaseLayout title="Field Notes">
+  <div class="wrap"><header class="page-heading"><p class="eyebrow">VISUAL ARCHIVE</p><h1>Field Notes</h1><p>現地の風景と、暮らしの断片。取材の記録を写真からたどる。</p></header><RegionFilter groups={regionGroups} label="写真" count={reports.length}><PhotoArchive photos={reports} /></RegionFilter><nav class="next-links" aria-label="関連ページ"><a class="text-link" href="/reports/">Explore Reports <span aria-hidden="true">↗</span></a></nav></div>
+</BaseLayout>

@@ -28,9 +28,9 @@ body {
 }
 
 :is(.site-nav a, .text-link, .footer-bottom a):is(
-  :hover,
-  :focus-visible
-)::after {
+    :hover,
+    :focus-visible
+  )::after {
   transform: scaleX(1);
   transform-origin: left;
 }

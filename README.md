@@ -3,7 +3,7 @@
 記事、現地写真、取材姿勢、プロフィールを公開するWebサイト。
 Astroの静的生成、microCMS、Cloudflare Pagesを採用する想定です。
 
-Astroのローカル開発環境と静的ビルドを用意しています。現在の画面は提案用の比較ページとトップページのラフ3案です。記事詳細ページ・microCMS接続・クライアント向け本番環境の設定は未実施です。
+Astroのローカル開発環境と静的ビルドを用意しています。案2の構図と案1の配色を採用し、トップ・Vision・Reports・Field Notes・Aboutと記事詳細の画面を実装しています。microCMS接続・クライアント向け本番環境の設定は未実施です。Vision本文・記事本文・連絡先・掲載実績などの未提供情報は、準備中表示または非表示にしています。
 
 ## ローカル起動
 
@@ -25,12 +25,12 @@ pnpm build      # 型検査後にdist/へ静的生成
 pnpm preview    # 生成結果をローカル確認
 ```
 
-OxlintでJS・TSを検査し、Oxfmtで整形します。Astroファイルは対象外とし、`astro check` で型検査します。自動テストはまだ導入していません。
+OxlintでJS・TSを検査し、Oxfmtで整形します。Astroファイルは対象外とし、`astro check` で型検査します。`pnpm test` で地域絞り込みの動作を検査します。
 Cloudflare Pagesはビルドコマンド `pnpm build`、出力先 `dist`、Node.js 26.13.0を設定する想定です。提案ページには `noindex` を付けています。本番サイト実装時にSEO設定を整えます。
 
 ## 提案環境へのデプロイ
 
-公開先と更新方法は[提案用サンプルの公開環境](docs/proposals.md)を参照してください。ダークなルポ調、全面写真の表紙型、サイドバー付きアーカイブ型の3案を比較できます。`pnpm deploy:proposals` で提案専用のPagesを更新します。
+公開先と更新方法は[開発確認用の公開環境](docs/proposals.md)を参照してください。比較ページと旧サンプル3案は削除し、採用案の画面のみを生成します。`pnpm deploy:proposals` で提案専用のPagesを更新します。
 
 ## ドキュメント
 

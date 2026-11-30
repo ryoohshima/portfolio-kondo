@@ -1,0 +1,20 @@
+---
+import type { Report } from "../data/reports";
+interface Props { reports: Report[]; }
+const { reports } = Astro.props;
+---
+<div class="report-list">{reports.map(report => <article class="report-row" data-country={report.country} data-regions={JSON.stringify(report.regions)}>
+  <div class="report-meta"><p class="eyebrow">{report.series}</p><p class="meta"><time datetime={report.date.replaceAll(".", "-")}>{report.date}</time></p></div>
+  <div class="report-title"><h3 class="serif"><a href={`/reports/${report.id}/`}>{report.title}</a></h3><p class="meta">{report.country} / {report.location}</p></div>
+  <a class="report-image" href={`/reports/${report.id}/`} aria-label={`${report.title}を読む`} tabindex="-1"><img src={report.image} alt={report.alt} width="1280" height="670" loading="lazy" /></a>
+</article>)}</div>
+<style>
+  .report-row { display: grid; grid-template-columns: 150px minmax(0, 1fr) 270px; gap: 36px; align-items: center; padding-block: 32px; border-bottom: 1px solid var(--line); }
+  .report-meta .meta { margin-top: 8px; }
+  .report-meta .eyebrow { font-size: 10px; letter-spacing: .04em; }
+  h3 { font-size: clamp(23px, 2.4vw, 32px); line-height: 1.7; }
+  .report-title .meta { margin-top: 16px; }
+  .report-image img { aspect-ratio: 1.7; object-fit: cover; }
+  @media (max-width: 1000px) { .report-row { grid-template-columns: 115px minmax(0, 1fr) 190px; gap: 24px; } }
+  @media (max-width: 700px) { .report-row { grid-template-columns: minmax(0, 1fr) 110px; gap: 16px; padding-block: 26px; } .report-meta { grid-column: 1/-1; display: flex; gap: 20px; align-items: center; } .report-meta .meta { margin: 0; } h3 { font-size: 22px; } .report-image img { aspect-ratio: 1; } }
+</style>

@@ -4,9 +4,28 @@
 
 **Theme:** dark
 
-This reference describes the portfolio's visual direction. Color values follow `src/styles/global.css`. The typography, type scale, spacing, shapes, and layout measurements below are retained as design specifications; they do not imply that every component is already implemented.
+This document includes the original visual reference and the current approved decisions below. **The current decisions, `docs/microcms.md`, and `docs/data-contract.md` take precedence over historical typography and CSS examples.** Canvas design changes do not imply that the Astro site or CMS integration has been implemented.
 
-Reports and Field Notes are the main content. Current reporting covers Ukraine, with Lviv, Kyiv, and Kharkiv as regional filters. Organize locations by country and then region so future reporting can include other countries. Keep article reading within the portfolio. Use generous whitespace, fine divider rules, and restrained controls to support reading and viewing photographs.
+## Current approved specification
+
+Design-review screens must not display production notes such as 仮原稿, レイアウト確認用, 表示サンプル or リンク先未設定. Keep provisional provenance and unavailable destinations in non-visible node context and documentation instead. This does not approve the copy for publication or configure missing links. Functional empty/error states remain part of the UI.
+
+- Japanese: keep Noto Serif JP. Latin headings: Playfair Display. Latin buttons (including filled page-navigation buttons), body, ordinary links, navigation, metadata, brand utility text and copyright: default serif typeface, represented by Noto Serif on the canvas. No italic text. Website headings (hero, page/section headings, profile name and article/report titles) use Bold (700) on PC and SP; body text, navigation and buttons keep their existing weight.
+- Navigation and desktop footer: Vision / Reports / Gallery / About / Contact. Both desktop and mobile footers are borderless. The mobile footer contains copyright only; navigation remains in the mobile header menu. Mobile menu items show English destination names only, without Japanese supplementary descriptions. Contact is a separate page with no form.
+- Homepage: photograph-backed hero with `My Vision →`, latest image-based reports, and selected-photo slideshow. No standalone Vision or About section, section subtitles/descriptions, or homepage region filters. About remains accessible from navigation and footer.
+- Reports and Gallery archives: select country, then a city belonging to that country. Locations come from the shared locations API. Reports and Gallery omit the top rule above their filters on PC/SP and empty states; retain select underlines, the result/list divider and row separators. Do not place extra cross-archive transition links below Reports or Gallery lists, including empty states; the shared navigation already provides access.
+- Gallery archive pagination: shared numbered controls below the photograph list on PC and SP, with 44px targets, regular default-serif labels, an ivory current-page state, gold hover/focus and disabled boundary arrows. Provisional page size is 6 photos; current 3-photo samples show page 1 with both arrows disabled. The component board includes a clearly identified multi-page UI example, not invented photo records. Hide pagination for zero results, preserve location filters when paging, and reset to page 1 when filters change. CMS/Astro pagination remains unimplemented.
+- Report metadata: assigned category, country/city, and publication date. There is no series/serial-number field in the CMS design. Unconfirmed categories are omitted.
+- Gallery is independent of Reports. Use gallery title/photo/location/takenDate/note; do not infer a report link or shooting date from an article. Unknown shooting dates are omitted.
+- Homepage slideshow selection: additional design field `profile.featuredPhotos` referencing gallery records in selected order. Manual controls, no autoplay; PC and SP share the same chosen photos. In the homepage slideshow, omit visible descriptions and place location on the left and verified capture date on the right below the photograph. Omit unknown dates without substituting article publication dates, and preserve the supplied date precision. Keep image alternative text. Gallery archive descriptions are unchanged.
+- Image descriptions: additional design fields `reports.eyecatchAlt`, `reports.eyecatchCaption`, and `gallery.photoAlt`. The CMS registration and data migration are not yet implemented.
+- Shared components are the style source. Page instances override content, images, destinations and state, not common heights or typography. Review PC and SP after editing the source component.
+- Every page-navigation button includes → as a separate element owned by the shared Button component. Instance labels contain only the wording, not the arrow. Preserve this across PC/SP and button states. Filter reset, menu and slideshow controls are actions, not page-navigation buttons.
+- Shared page headings contain the route name only, without duplicate subtitles, descriptions or eyebrow labels. Article title/metadata and 404 guidance remain distinct. Article headings include a compact, left-aligned ← Back to Reports link on PC and SP. Use shared Article Back Link states and a shared placement component: 12px regular default serif, a separate left arrow, 44px touch target and gold hover/focus. Keep article titles centered and do not override shared link styles on page instances. Article endings reuse the same compact Article Back Navigation component as the upper link, with a left arrow and 12px regular default serif instead of a filled button. Omit the extra View Gallery destination.
+- Vision currently includes user-requested, design-only dummy copy identified in non-visible context and documentation, through shared Vision Draft PC/SP variants. It is not an approved personal statement or CMS manuscript and must be replaced before publication. The real manuscript remains unavailable; do not invent personal history, principles, borrow a report photograph or add a CTA. Production missing-content behavior remains a pending notice until approved content is supplied.
+- Contact contains user-requested Email, LinkedIn and X rows through shared Contact Channel/Contact Channels components. Destinations are not supplied, so the canvas keeps them non-interactive and records their unconfigured status only in context/docs, without a visible status message. Proposed profile.contactEmail/linkedinUrl/xUrl fields are additional design only; CMS registration and implementation remain pending. Production hides missing channels and falls back to a pending notice if none are provided. Do not invent contact details. About shows confirmed name, role and career facts once, without repeating them as a separate timeline. Do not fabricate portraits, awards or contact channels.
+
+See [the display data contract](docs/data-contract.md) for exact field mappings, missing-data behavior, and the separation from the legacy fixed-data implementation. Current reporting covers Ukraine, with Lviv, Kyiv, and Kharkiv as known cities; do not invent reporting locations or classify Saltivka as a separate city.
 
 ## Tokens — Colors
 
@@ -26,7 +45,7 @@ Reports and Field Notes are the main content. Current reporting covers Ukraine, 
 
 | Muted Gold | `#c9ad74` | `--accent` | Gold accent for outlined action borders, linked labels, and lightweight interactive emphasis. |
 
-## Tokens — Typography
+## Reference Typography — current fonts are specified above
 
 ### Copernicus — Copernicus carries the entire voice — it is a high-contrast transitional serif whose terminals and sharp serifs make 70–90px display sizes feel literary rather than decorative. The signature move is its aggressive negative tracking: -0.092em at 90px tightens the headline into a near-solid mass of type, which against the dark forest ground reads as a printed editorial pull-quote, not a SaaS H1. Body sizes (15–18px) sit at near-normal tracking, so the tension between tight display and loose running text mirrors a magazine spread. · `--font-copernicus`
 
@@ -156,21 +175,21 @@ Reports and Field Notes are the main content. Current reporting covers Ukraine, 
 
 ### Filled Ivory CTA Button
 
-**Role:** Primary action surface — for portfolio actions such as 'View All Reports' and 'Profile & Contact'
+**Role:** Primary actions such as 'My Vision →', 'View All Reports', and 'Contact'.
 
-Solid #e6e8df background, #101311 text, Copernicus 15px italic 400, 10–12px vertical padding and ~20px horizontal padding, 0px border-radius (square corners — the sharp edges are intentional, echoing the serif terminals). No shadow, no border, no hover lift; on hover the background remains ivory with subtle opacity shift. The italic treatment on the label gives it a handwritten-editorial weight.
+Solid #e6e8df background, #101311 text, upright default serif type at 15px 400 (Noto Serif on the canvas for Latin, Noto Serif JP for Japanese), 12px vertical and 20px horizontal padding, square corners. Minimum height 44px. Hover uses a subtle opacity shift; keyboard focus uses a 2px Muted Gold outline. No shadows, movement, or italics.
 
-### Ghost Tab Selector
+### Dependent Country / Region Select
 
-**Role:** Active/inactive region filter — for Reports and Field Notes, grouped by country
+**Role:** Archive filtering for Reports and Gallery; not used on the homepage.
 
-No background, no border, no box. Active tab is Copernicus ~40px italic in #c9ad74; inactive tab is the same size and weight in #e6e8df. A single hairline divider rule above separates the tab row from the content list. The gold italic signals selection through color and slant alone — no underline, no pill, no fill.
+Separate country and region selectors with labels, transparent backgrounds, 52px controls, 12px horizontal inset, and a Forest Line bottom rule. Use upright Noto Serif JP. Hover accents the rule in Muted Gold; focus uses a 2px gold outline. Country selection determines the available cities. A country change resets the region to all regions; disable region selection until a country is selected. Do not use region tabs or invent country options.
 
 ### Inline Link
 
 **Role:** In-prose hyperlinks — for related reports, the vision page, and profile or contact information
 
-Underlined in #c9ad74, sitting inline with the surrounding body copy at 15–18px Copernicus 400. Color is the only differentiator from body text — no bold, no weight change, no background highlight. Muted Gold is reserved for this role; body copy is never gold.
+Use upright 15–18px text, underline, and a 44px minimum target where presented as a standalone control. The shared text-link component uses Ivory Ink by default and Muted Gold on hover, with a visible gold focus outline. Internal navigation uses →; external links use ↗. Filter-reset actions use the Text Button component rather than a navigation link.
 
 ### Bottom-Border Text Input
 
@@ -188,11 +207,11 @@ Custom circular radio: 18px outer ring, 1px #3b433b border, #c9ad74 fill on the 
 
 **Role:** Top-of-page site navigation
 
-Full-width Forest Dark background, no border, no shadow. RYOSUKE KONDO name mark left-aligned in #e6e8df, nav items centered/left-aligned as plain Copernicus 14–15px text for the portfolio sections, and the Filled Ivory CTA Button right-aligned. ~60–72px tall, generous breathing room. A single hairline #3b433b rule sits beneath the bar.
+Full-width Forest Dark, no shadow. RYOSUKE KONDO is left-aligned, with Vision / Reports / Gallery / About / Contact navigation on desktop. Do not add a separate Contact CTA that duplicates the menu link. Use the shared Header components: 88px desktop, 72px mobile. Navigation and menu controls have 44px targets; a hairline Forest Line rule sits below.
 
 ### Hairline Divider Rule
 
-**Role:** Structural separator between sections and within the footer
+**Role:** Structural separator between content sections; do not add a footer divider
 
 1px solid #3b433b, full-width or content-width. The only structural line in the system — replaces borders, card edges, and section transitions that other systems would draw with shadows or backgrounds.
 
@@ -204,9 +223,9 @@ Use field photographs on the Forest Dark canvas with no cast shadow. Include loc
 
 ### Footer Column Block
 
-**Role:** Bottom-of-page link groups — Reports, Field Notes, Vision, About & Contact
+**Role:** Vision / Reports / Gallery / About / Contact links.
 
-Four equal columns of plain text links in Copernicus 14–15px 400 #e6e8df, separated from the body by a top hairline rule. No headings, no icons, no social-link styling beyond simple circular outlined badges in the row above. The footer sits on the same Forest Dark canvas as the rest of the site.
+Place copyright on the left and compact navigation on the right within the same main row. Desktop navigation inherits the Header's typography and 32px gap, with matching page gutters and right edge; do not distribute links into equal-width columns. On mobile, display copyright only and omit footer navigation; keep navigation in the header menu. On desktop, align the copyright's 44px row with the navigation links. Do not display a footer statement or tagline below copyright. Use shared Navigation Link instances with 44px targets. Do not add a top hairline or other footer border on desktop or mobile. Do not add unprovided social profiles or combine About and Contact.
 
 ### Social Link Badge
 
@@ -218,7 +237,7 @@ Small circular outline (~32px diameter, 1px #3b433b border), icon centered insid
 
 ### Do
 
-- Set all body and heading type in Copernicus (or a high-contrast transitional serif substitute) at the sizes in the type scale — never substitute a sans-serif for the running text.
+- Use Playfair Display for Latin headings. Use the default serif typeface (Noto Serif on the canvas) for Latin buttons, body copy, ordinary links, navigation, metadata and action controls. Keep Noto Serif JP for Japanese. Preserve readable line heights and shared touch-target sizes.
 
 - Use #101311 (Forest Dark) as the canvas for every section; do not introduce white, cool gray, or any other background tone.
 
@@ -226,7 +245,7 @@ Small circular outline (~32px diameter, 1px #3b433b border), icon centered insid
 
 - Apply aggressive negative tracking to all display sizes (≥40px): at minimum -0.047em, scaling to -0.092em at 90px. Body sizes (15–18px) stay at near-zero tracking.
 
-- Use the Filled Ivory CTA Button (sharp 0px corners, italic Copernicus label) as the single button variant; pair it with the Inline Link pattern for secondary actions.
+- Use the Filled Ivory CTA Button with square corners and upright labels; use shared default/hover/focus/disabled states and the Text Link or Text Button pattern for secondary actions.
 
 - Separate sections and structure pages with 1px #3b433b hairline rules rather than borders, shadows, or background tints.
 
@@ -240,9 +259,9 @@ Small circular outline (~32px diameter, 1px #3b433b border), icon centered insid
 
 - Do not introduce a second accent color or a second gold shade — Muted Gold is the only chromatic note in the system.
 
-- Do not set large display type in anything but Copernicus 400 with negative tracking — bold weights break the editorial feel.
+- Current website headings use Bold (700), with Playfair Display for Latin and Noto Serif JP for Japanese. This overrides the original Copernicus 400 reference; do not apply heading weight to body text, navigation or buttons.
 
-- Do not use a sans-serif for body copy, nav items, or button labels — the serif is the voice; sans-serif ruins the broadsheet illusion.
+- Do not apply Playfair Display to Latin buttons, body copy, ordinary links, navigation, metadata or copyright. Those roles use the default serif typeface, including both the label and separate arrow in filled page-navigation buttons.
 
 - Do not wrap content in cards with backgrounds, borders, or padding blocks — let type sit directly on the Forest Dark canvas.
 
@@ -266,11 +285,36 @@ The system intentionally avoids all box-shadows and z-axis elevation. Depth is c
 
 ## Imagery
 
-Field photography is central to the portfolio. Use photographs from the reporting itself, with accurate captions and meaningful alternative text. Present people, streets, and everyday scenes in their reporting context. Avoid decorative product mockups, stock imagery, or invented scenes. Reports and Field Notes share the same country and region classification; do not assign photographs to places they do not depict.
+Field photography is central to the portfolio. Use photographs from the reporting itself, with accurate captions and meaningful alternative text. Present people, streets, and everyday scenes in their reporting context. Avoid decorative product mockups, stock imagery, or invented scenes. Reports and Gallery reference the same locations API but remain independent content records. Do not assign photographs to places they do not depict, derive shooting dates from publication dates, or infer photo-to-report relationships from shared image files.
 
 ## Layout
 
-The page model is centered and max-width contained at ~1200px, with the Forest Dark canvas extending full-bleed behind. The hero is a single vertical stack: centered RYOSUKE KONDO name mark, a 70–90px display headline set on two lines, a 3–4 line body paragraph at 15–18px, and a Filled Ivory CTA Button — all centered, with 40–60px of vertical breathing room between elements. Section rhythm is single-column editorial: each subsequent block is a centered headline + short paragraph, often interrupted by a full-bleed field photograph. There are no card grids, no multi-column feature blocks, no sidebars. Navigation is a flat top bar with a logo, four text links with dropdown chevrons, and a right-aligned ivory CTA button. The footer is a 4-column text link grid separated from the body by a single hairline rule.
+Center content within ~1200px on Forest Dark. The homepage hero uses a reporting photograph as its background, a dark overlay, centered type and `My Vision →`; photograph context sits inside its bottom edge. Follow with large Reports / Gallery headings, without subtitles or descriptions. Do not add a homepage About section; retain the separate About page and navigation/footer links. Reports use side-by-side image-and-text linked rows on desktop. On mobile, show an uncropped photograph across the full row width, followed by location/publication date, an 18px title and the read-article action. Keep each entire item a single link and let its height follow its content. Gallery on the homepage is a manual selected-photo slideshow, while the Gallery archive remains a vertical photo collection. Use the shared five-destination Header and Footer components. Avoid card grids, sidebars, shadows and decorative surfaces.
+
+The mobile shared component uses a 342×179px image at the 390px canvas size, preserving the supplied 1280×670px photographs with `contain`. Image fills in `.pen` couple the asset URL and fit mode as one atomic value, so per-article image-content overrides retain the source component's `contain` policy; layout and dimensions remain on the shared component, with no instance height overrides. For the eventual website migration, use full-width images with natural height (`height: auto`), not a fixed-height crop. This canvas change does not implement that migration.
+
+## Component library organization
+
+Keep the component library in separate, top-aligned category boards above the website screens, rather than one long vertical frame. Move original nodes; do not duplicate/detach source components or change page styling just to rearrange previews. Device and slideshow variants are shown side by side where space permits.
+
+| Board | Root ID |
+| --- | --- |
+| Foundations & Behavior | `xAKNY` |
+| Controls | `Jgdz4` |
+| Filters & Pagination | `WfR7x` |
+| Report Rows & Archive | `C4LXGp` |
+| Shared Layout | `Ujdc0` |
+| Gallery Slideshow | `W35QZc` |
+| Page Content | `F506x` |
+| Article Rich Text | `kDPAO` |
+
+`xAKNY` now contains foundations, behavior, inventory and data-contract notes only. It is not the container for all components. The reorganization preserves existing component IDs and all 25 website/menu previews without rendering changes.
+
+## Article rich-text specimen — design only
+
+The article “警報の鳴らない特別な昼下がり” has a user-requested provisional body on PC and SP, identified as a fixture in non-visible context and documentation rather than on-screen disclaimers. Shared `Article Rich Text / Device` variants demonstrate H2–H6, paragraphs and line breaks, strong/underline/strikethrough, links, a full-ratio image and caption, blockquote, nested unordered and ordered lists, a semantic table, horizontal rule, inline/preformatted code and an inert media-embed placeholder. H1 remains the article title. Other article manuscripts remain pending.
+
+Use an 840px desktop reading column with 18px Japanese body text and 16px body text on mobile; body line height is 1.95. Ordered and unordered lists use a tighter 1.6 line height and 8px item gap on both PC and mobile, with nested indentation preserved; keep paragraph and heading spacing unchanged. Headings are Bold; no italics. Code has the explicit technical-type exception IBM Plex Mono. Keep meaningful image alt text and table column headings. The mobile sample table fits the reading column; wider real tables and code must be handled without clipping. Real HTML must flow inline for text marks, validate link URLs, sanitize output and allowlist embeds. This is a visual fixture, not verified reporting, a real interview, a live video, or implemented microCMS HTML rendering; replace provisional content before publication.
 
 ## Agent Prompt Guide
 
@@ -290,9 +334,9 @@ The page model is centered and max-width contained at ~1200px, with the Forest D
 
 **Example Component Prompts**
 
-1. *Hero block*: Forest Dark (#101311) canvas, centered RYOSUKE KONDO name mark in #e6e8df, then a 70px Copernicus weight 400 headline in #e6e8df with letter-spacing -4.83px set across two lines, followed by a 18px body paragraph (line-height 1.21, letter-spacing -0.216px) in #e6e8df, then a Filled Ivory CTA Button (10px 20px padding, 0px radius, italic 15px Copernicus #101311). All elements centered, 40px vertical gap between them, max-width 1200px.
+1. *Hero block*: reporting photograph background with a dark overlay, upright Noto Serif JP headline and Japanese body, default serif identity text (Noto Serif on the canvas), and the shared `My Vision →` button with the heading typeface. Center the content; place country/city context inside the photograph's bottom edge. Use article eyecatch/location fields, not a series field.
 
-2. *Ghost tab selector*: Region tab labels (Lviv, Kyiv, Kharkiv) grouped under Ukraine in 40px Copernicus italic 400, the active tab in #c9ad74, the inactive tab in #e6e8df, separated from the report or photo list below by a 1px #3b433b hairline rule. No background, no underline, no border on the tabs themselves.
+2. *Archive filtering*: use the shared country and region Select components. Populate them from published locations. On country change, reset region; update the selected location and result count. No homepage filter and no independent city/country lists in article records.
 
 3. *Bottom-border text input*: Label above in 14px Copernicus 400 #e6e8df with required asterisk, then a transparent input with a 1px #3b433b bottom border only, 15px Copernicus placeholder text in #a5ada3. No box, no background, no rounded corners.
 
@@ -304,7 +348,7 @@ The page model is centered and max-width contained at ~1200px, with the Forest D
 
 Use the rhythm of an editorial publication: large serif headlines, readable report text, generous whitespace, and fine divider rules. Let the reporting and photographs establish the subject. Navigation and labels should describe the portfolio's reports, field archive, vision, and profile rather than a software product or advertising service.
 
-## Quick Start
+## Historical CSS Token Examples — not the current implementation
 
 ### CSS Custom Properties
 

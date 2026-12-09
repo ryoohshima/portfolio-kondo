@@ -1,20 +1,8 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { reports } from "../data/reports";
-const photo = reports[1];
+import PageHeading from "../components/PageHeading.astro";
 ---
-<BaseLayout title="Vision">
-  <div class="wrap">
-    <header class="page-heading"><p class="eyebrow">THE REASON TO REPORT</p><h1>Vision</h1><p>取材哲学・目指すもの</p></header>
-    <div class="prose"><h2>戦争とは何か。<br />戦時下で暮らすとは。</h2><p>ウクライナを歩き、見つめ、書く。<br />戦時下の暮らしを伝えるルポルタージュ。</p></div>
-    <figure class="interlude"><img src={photo.image} alt={photo.alt} width="1280" height="670" loading="lazy" /><figcaption class="meta">{photo.location} / {photo.series}</figcaption></figure>
-    <section class="prose" aria-labelledby="statement-heading"><p class="eyebrow">STATEMENT</p><h2 id="statement-heading">見たことを、書く。<br />出会った声を、届ける。</h2><p class="muted">取材哲学の本文は準備中です。</p></section>
-    <nav class="next-links" aria-label="関連ページ"><a class="text-link" href="/reports/">Explore Reports <span aria-hidden="true">↗</span></a><a class="text-link" href="/about/#contact">取材・執筆のご相談 <span aria-hidden="true">↗</span></a></nav>
-  </div>
-</BaseLayout>
-<style>
-  .interlude { margin: 64px auto; width: min(100%, 1000px); }
-  .interlude img { max-height: 540px; object-fit: cover; }
-  figcaption { margin-top: 16px; }
-  @media (max-width: 600px) { .next-links { flex-direction: column; align-items: start; } }
-</style>
+<BaseLayout title="Vision"><div class="wrap"><PageHeading title="Vision" /><!-- Design-only sample, not an approved personal statement. -->
+<section class="vision-copy prose"><h2>日常の景色から、<br />その場所の今を考える。</h2><p>遠い場所で起きている出来事も、そこに暮らす人にとっては日々の生活の一部です。通りを歩く人、公園で遊ぶ子ども、いつもの店先。大きなニュースの傍らにある小さな風景にも、その場所を知る手がかりがあります。</p><p>写真に写る一つの場面には、画面の外へと続く時間があります。その前に何があり、その後に何が続くのか。風景の細部から背景をたどることで、遠くにある日常を、少し身近なものとして考えることができます。</p></section></div></BaseLayout>
+
+<style>.vision-copy h2 { text-align:center; margin-top:0; margin-bottom:40px; font-size:36px; } @media(max-width:700px) { .vision-copy h2 { font-size:24px; } }</style>

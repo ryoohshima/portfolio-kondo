@@ -1,9 +1,9 @@
 ---
-import RegionFilter from "../../components/RegionFilter.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHeading from "../../components/PageHeading.astro";
+import RegionFilter from "../../components/RegionFilter.astro";
 import ReportList from "../../components/ReportList.astro";
-import { reports, regionGroups } from "../../data/reports";
+import { regionGroups } from "../../data/reports";
+import { reports } from "../../data/reports";
 ---
-<BaseLayout title="Reports">
-  <div class="wrap"><header class="page-heading"><p class="eyebrow">REPORTAGE / ARCHIVE</p><h1>Reports</h1><p>取材記録・執筆記事。現地で見つめた暮らしと、その記録を地域からたどる。</p></header><RegionFilter groups={regionGroups} label="レポート" count={reports.length}><ReportList reports={reports} /></RegionFilter></div>
-</BaseLayout>
+<BaseLayout title="Reports"><div class="wrap"><PageHeading title="Reports" /><RegionFilter groups={regionGroups} label="レポート" count={reports.length} ><ReportList reports={reports} /></RegionFilter></div></BaseLayout>

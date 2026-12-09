@@ -1,0 +1,26 @@
+---
+import type { Photo } from "../data/gallery";
+interface Props { photos: Photo[]; }
+const { photos } = Astro.props;
+---
+{photos.length > 0 && <gallery-slideshow role="region" aria-label="選択写真" aria-roledescription="カルーセル" tabindex="0"><div id="gallery-slides">{photos.map((photo, index) => <figure hidden={index !== 0}><img src={photo.photo} alt={photo.photoAlt} width="1280" height="670" loading="lazy" /><figcaption class="meta">{photo.country} / {photo.regions.join(" / ")}</figcaption></figure>)}</div><div class="slide-controls" hidden><button class="icon-button" type="button" data-step="-1" aria-label="前の写真" aria-controls="gallery-slides"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6" /></svg></button><span class="meta" role="status" aria-live="polite" aria-atomic="true">01 / {String(photos.length).padStart(2,"0")}</span><button class="icon-button" type="button" data-step="1" aria-label="次の写真" aria-controls="gallery-slides"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6" /></svg></button></div></gallery-slideshow>}
+<script>
+class GallerySlideshow extends HTMLElement {
+connectedCallback() {
+const slides = [...this.querySelectorAll("figure")];
+const status = this.querySelector('[role="status"]');
+let index = 0;
+const move = (step: number) => { index = (index + step + slides.length) % slides.length; slides.forEach((slide, i) => slide.hidden = i !== index); if(status) status.textContent = `${String(index+1).padStart(2,"0")} / ${String(slides.length).padStart(2,"0")}`; };
+this.querySelectorAll<HTMLButtonElement>("[data-step]").forEach(button => button.addEventListener("click", () => move(Number(button.dataset.step))));
+this.addEventListener("keydown", event => { if(event.key === "ArrowLeft" || event.key === "ArrowRight") { event.preventDefault(); move(event.key === "ArrowLeft" ? -1 : 1); } });
+let start = 0;
+this.addEventListener("touchstart", event => { start = event.changedTouches[0]?.clientX ?? 0; }, {passive:true});
+this.addEventListener("touchend", event => { const delta = (event.changedTouches[0]?.clientX ?? start) - start; if(Math.abs(delta)>50) move(delta<0 ? 1 : -1); }, {passive:true});
+this.querySelector<HTMLElement>(".slide-controls")!.hidden = slides.length < 2;
+}
+}
+if(!customElements.get("gallery-slideshow")) customElements.define("gallery-slideshow", GallerySlideshow);
+</script>
+<style>
+gallery-slideshow { display:block; width:min(100%,800px); margin-inline:auto; text-align:left; touch-action:pan-y; } figcaption { margin-top:16px; } .slide-controls svg { display:block; flex-shrink:0; } .slide-controls { display:flex; align-items:center; justify-content:space-between; margin-top:16px; } @media(max-width:700px) { figcaption { font-size:12px; } }
+</style>

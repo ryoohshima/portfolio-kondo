@@ -13899,6 +13899,27 @@
           ]
         }
       ]
+    },
+    {
+      "type": "browser",
+      "id": "ii1jP",
+      "x": 14190,
+      "y": 144,
+      "name": "Implementation / Desktop",
+      "width": 1440,
+      "height": 2000,
+      "url": "http://127.0.0.1:4322/vision/"
+    },
+    {
+      "type": "browser",
+      "id": "Jhx0C",
+      "x": 15710,
+      "y": 144,
+      "name": "Implementation / Mobile",
+      "width": 390,
+      "height": 1600,
+      "url": "http://127.0.0.1:4322/reports/kharkiv-afternoon/",
+      "deviceId": "phone"
     }
   ],
   "variables": {

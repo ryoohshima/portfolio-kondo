@@ -1,14 +1,9 @@
 ---
-import type { Report } from "../data/reports";
-interface Props { photos: Report[]; }
+import type { Photo } from "../data/gallery";
+interface Props { photos: Photo[]; }
 const { photos } = Astro.props;
 ---
-<div class="photo-archive">{photos.map(photo => <figure data-country={photo.country} data-regions={JSON.stringify(photo.regions)}><img src={photo.image} alt={photo.alt} width="1280" height="670" loading="lazy" /><figcaption><p class="meta">{photo.country} / {photo.location} / {photo.series}</p><h3 class="serif">{photo.title}</h3></figcaption></figure>)}</div>
+<div class="photo-archive">{photos.map(photo => <figure data-country={photo.country} data-regions={JSON.stringify(photo.regions)}><img src={photo.photo} alt={photo.photoAlt} width="1280" height="670" loading="lazy" /><figcaption class="meta"><p>{photo.country} / {photo.regions.join(" / ")}</p><p>{photo.title}</p></figcaption></figure>)}</div>
 <style>
-  .photo-archive { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px 40px; }
-  figure:nth-child(even of :not([hidden])) { padding-top: 100px; }
-  img { aspect-ratio: 1.6; object-fit: cover; }
-  figcaption { margin-top: 20px; }
-  h3 { font-size: 22px; margin-top: 10px; }
-  @media (max-width: 700px) { .photo-archive { grid-template-columns: 1fr; gap: 40px; } figure:nth-child(even of :not([hidden])) { padding-top: 0; } h3 { font-size: 20px; } }
+.photo-archive { display:flex; flex-direction:column; align-items:center; gap:100px; padding-top:32px; } figure { width:min(100%,800px); } figcaption { margin-top:16px; } figcaption p+p { margin-top:16px; } @media(max-width:700px) { .photo-archive { gap:56px; } figcaption { font-size:12px; } }
 </style>

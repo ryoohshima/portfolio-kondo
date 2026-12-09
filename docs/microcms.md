@@ -92,7 +92,7 @@ ContactのEmail・LinkedIn・Xはユーザー希望による追加設計です�
 | url | テキスト | リンク先URL。任意 |
 | order | 数値 | 昇順の表示順 |
 
-Visionはprofileに追加し、専用APIは作りません。トップの `My Vision →` は `/vision/` への通常リンクです。`visionPrinciples` は専用ページで使用し、実際の原稿がない段階では信条や原体験を推測して補いません。
+Visionはprofileに追加し、専用APIは作りません。トップの `View Vision →` は `/vision/` への通常リンクです。`visionPrinciples` は専用ページで使用し、実際の原稿がない段階では信条や原体験を推測して補いません。
 
 トップの写真は `featuredPhotos` が参照する公開済みGallery項目を選択順で表示します。未選択ならスライド部分を省略し、記事の写真を自動転用しません。参照先の取得・公開状態はCMS接続時に検証します。現在の3枚はデザイン上の仮選定で、CMSには未登録です。
 

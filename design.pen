@@ -97,13 +97,13 @@
                   "id": "aHH3e",
                   "type": "ref",
                   "ref": "pyWUN",
-                  "name": "My Vision →",
+                  "name": "View Vision / Button",
                   "variant": {
                     "state": "default"
                   },
                   "descendants": {
                     "LApIB": {
-                      "content": "My Vision"
+                      "content": "View Vision"
                     }
                   }
                 }
@@ -294,7 +294,7 @@
               "id": "L9FPK",
               "type": "ref",
               "ref": "pyWUN",
-              "name": "Browse all reports",
+              "name": "View Reports / Button",
               "variant": {
                 "state": "default"
               }
@@ -461,13 +461,13 @@
                   "id": "TUygK",
                   "type": "ref",
                   "ref": "pyWUN",
-                  "name": "My Vision →",
+                  "name": "View Vision / Button",
                   "variant": {
                     "state": "default"
                   },
                   "descendants": {
                     "LApIB": {
-                      "content": "My Vision"
+                      "content": "View Vision"
                     }
                   }
                 }
@@ -664,7 +664,7 @@
               "id": "Q6MWm",
               "type": "ref",
               "ref": "pyWUN",
-              "name": "Browse all reports",
+              "name": "View Reports / Button",
               "variant": {
                 "state": "default"
               }
@@ -994,6 +994,16 @@
           ]
         },
         {
+          "id": "C3077",
+          "type": "ref",
+          "ref": "nNlWm",
+          "name": "Page return navigation",
+          "variant": {
+            "device": "desktop"
+          },
+          "width": "fill_container"
+        },
+        {
           "id": "dOhti",
           "type": "ref",
           "ref": "IIOZE",
@@ -1249,6 +1259,16 @@
               ]
             }
           ]
+        },
+        {
+          "id": "a7Dbx3",
+          "type": "ref",
+          "ref": "nNlWm",
+          "name": "Page return navigation",
+          "variant": {
+            "device": "mobile"
+          },
+          "width": "fill_container"
         },
         {
           "id": "Apvgl",
@@ -1572,6 +1592,16 @@
           ]
         },
         {
+          "id": "asGz1",
+          "type": "ref",
+          "ref": "nNlWm",
+          "name": "Page return navigation",
+          "variant": {
+            "device": "desktop"
+          },
+          "width": "fill_container"
+        },
+        {
           "id": "s3jspm",
           "type": "ref",
           "ref": "IIOZE",
@@ -1886,6 +1916,16 @@
           ]
         },
         {
+          "id": "yG8GY",
+          "type": "ref",
+          "ref": "nNlWm",
+          "name": "Page return navigation",
+          "variant": {
+            "device": "mobile"
+          },
+          "width": "fill_container"
+        },
+        {
           "id": "psHN5",
           "type": "ref",
           "ref": "KeufM",
@@ -1945,6 +1985,16 @@
           "width": "fill_container"
         },
         {
+          "id": "kVEkN",
+          "type": "ref",
+          "ref": "nNlWm",
+          "name": "Page return navigation",
+          "variant": {
+            "device": "desktop"
+          },
+          "width": "fill_container"
+        },
+        {
           "id": "hFMmh",
           "type": "ref",
           "ref": "IIOZE",
@@ -1991,6 +2041,16 @@
           "type": "ref",
           "ref": "meowV",
           "name": "Vision / Temporary draft",
+          "variant": {
+            "device": "mobile"
+          },
+          "width": "fill_container"
+        },
+        {
+          "id": "A9Jrg",
+          "type": "ref",
+          "ref": "nNlWm",
+          "name": "Page return navigation",
           "variant": {
             "device": "mobile"
           },
@@ -2064,23 +2124,22 @@
               "type": "text",
               "id": "F1ruR6",
               "name": "Profile role",
-              "context": "profile.role; known journalist role used in the existing source fixture.",
+              "context": "profile.role display: user-requested English rendering of the verified journalist role. CMS/code migration is not implemented.",
               "fill": "$sage",
-              "content": "ジャーナリスト",
-              "fontFamily": "$japanese",
+              "content": "Journalist",
+              "fontFamily": "$body-font",
               "fontSize": 14,
               "fontWeight": "normal"
             },
             {
-              "type": "text",
-              "id": "iX7Vm",
+              "id": "CEoQF",
+              "type": "ref",
+              "ref": "ASDrE",
               "name": "Profile name",
-              "fill": "$ivory",
-              "content": "RYOSUKE KONDO",
-              "fontFamily": "$editorial",
-              "fontSize": 70,
-              "fontWeight": "bold",
-              "letterSpacing": -4.83
+              "variant": {
+                "device": "desktop"
+              },
+              "width": "fill_container"
             },
             {
               "type": "text",
@@ -2098,6 +2157,16 @@
               "fontWeight": "normal"
             }
           ]
+        },
+        {
+          "id": "WX96d",
+          "type": "ref",
+          "ref": "nNlWm",
+          "name": "Page return navigation",
+          "variant": {
+            "device": "desktop"
+          },
+          "width": "fill_container"
         },
         {
           "id": "D3UeX",
@@ -2160,26 +2229,22 @@
               "type": "text",
               "id": "oySAZ",
               "name": "Profile role",
-              "context": "profile.role; known journalist role used in the existing source fixture.",
+              "context": "profile.role display: user-requested English rendering of the verified journalist role. CMS/code migration is not implemented.",
               "fill": "$sage",
-              "content": "ジャーナリスト",
-              "fontFamily": "$japanese",
+              "content": "Journalist",
+              "fontFamily": "$body-font",
               "fontSize": 14,
               "fontWeight": "normal"
             },
             {
-              "type": "text",
-              "id": "V2ObmT",
+              "id": "YrGBw",
+              "type": "ref",
+              "ref": "ASDrE",
               "name": "Profile name",
-              "fill": "$ivory",
-              "textGrowth": "fixed-width",
-              "width": "fill_container",
-              "content": "RYOSUKE KONDO",
-              "textAlign": "center",
-              "fontFamily": "$editorial",
-              "fontSize": 35,
-              "fontWeight": "bold",
-              "letterSpacing": -2
+              "variant": {
+                "device": "mobile"
+              },
+              "width": "fill_container"
             },
             {
               "type": "text",
@@ -2197,6 +2262,16 @@
               "fontWeight": "normal"
             }
           ]
+        },
+        {
+          "id": "gXbxc",
+          "type": "ref",
+          "ref": "nNlWm",
+          "name": "Page return navigation",
+          "variant": {
+            "device": "mobile"
+          },
+          "width": "fill_container"
         },
         {
           "id": "qVmfQ",
@@ -2242,27 +2317,15 @@
           "children": [
             {
               "type": "text",
-              "id": "ApVlZ",
-              "name": "Error code",
-              "fill": "$sage",
-              "content": "404 / NOT FOUND",
-              "lineHeight": 1.3571428571428572,
-              "fontFamily": "$body-font",
-              "fontSize": 14,
-              "fontWeight": "normal",
-              "letterSpacing": 1
-            },
-            {
-              "type": "text",
               "id": "k9VGNQ",
               "name": "Page title",
               "fill": "$ivory",
-              "content": "Not Found",
+              "content": "404 Not Found",
               "lineHeight": 1.05,
               "fontFamily": "$editorial",
               "fontSize": 90,
               "fontWeight": "bold",
-              "letterSpacing": -8.28
+              "letterSpacing": -2
             },
             {
               "type": "text",
@@ -2279,33 +2342,15 @@
               "fontWeight": "normal"
             },
             {
-              "id": "sjzok",
-              "type": "ref",
-              "ref": "pyWUN",
-              "name": "Return to homepage",
-              "variant": {
-                "state": "default"
-              },
-              "descendants": {
-                "LApIB": {
-                  "content": "Back to Home"
-                }
-              }
-            },
-            {
-              "id": "H8jTG",
+              "id": "G5oVIe",
               "type": "ref",
               "ref": "hRaUk",
-              "name": "Reports recovery link",
+              "name": "Return to homepage / Text link",
               "variant": {
-                "state": "default"
+                "state": "default",
+                "direction": "back"
               },
-              "context": "Single anchor to /reports/. Shared default, hover and focus-visible states.",
-              "descendants": {
-                "YEmZG": {
-                  "content": "Explore Reports →"
-                }
-              }
+              "context": "404 recovery: single native anchor to /. Shared back text-link variant, not a filled button."
             }
           ]
         },
@@ -2353,27 +2398,15 @@
           "children": [
             {
               "type": "text",
-              "id": "aA6TN",
-              "name": "Error code",
-              "fill": "$sage",
-              "content": "404 / NOT FOUND",
-              "lineHeight": 1.3333333333333333,
-              "fontFamily": "$body-font",
-              "fontSize": 12,
-              "fontWeight": "normal",
-              "letterSpacing": 1
-            },
-            {
-              "type": "text",
               "id": "IS07r",
               "name": "Page title",
               "fill": "$ivory",
-              "content": "Not Found",
+              "content": "404 Not Found",
               "lineHeight": 1.05,
               "fontFamily": "$editorial",
-              "fontSize": 60,
+              "fontSize": 48,
               "fontWeight": "bold",
-              "letterSpacing": -3.78
+              "letterSpacing": -1
             },
             {
               "type": "text",
@@ -2390,33 +2423,15 @@
               "fontWeight": "normal"
             },
             {
-              "id": "wH1zM",
-              "type": "ref",
-              "ref": "pyWUN",
-              "name": "Return to homepage",
-              "variant": {
-                "state": "default"
-              },
-              "descendants": {
-                "LApIB": {
-                  "content": "Back to Home"
-                }
-              }
-            },
-            {
-              "id": "o0VLqN",
+              "id": "p52ev",
               "type": "ref",
               "ref": "hRaUk",
-              "name": "Reports recovery link",
+              "name": "Return to homepage / Text link",
               "variant": {
-                "state": "default"
+                "state": "default",
+                "direction": "back"
               },
-              "context": "Single anchor to /reports/. Shared default, hover and focus-visible states.",
-              "descendants": {
-                "YEmZG": {
-                  "content": "Explore Reports →"
-                }
-              }
+              "context": "404 recovery: single native anchor to /. Shared back text-link variant, not a filled button."
             }
           ]
         },
@@ -3556,6 +3571,16 @@
           ]
         },
         {
+          "id": "Q6AUuB",
+          "type": "ref",
+          "ref": "nNlWm",
+          "name": "Page return navigation",
+          "variant": {
+            "device": "desktop"
+          },
+          "width": "fill_container"
+        },
+        {
           "id": "d1XFPH",
           "type": "ref",
           "ref": "IIOZE",
@@ -3744,6 +3769,16 @@
               ]
             }
           ]
+        },
+        {
+          "id": "C7OOY",
+          "type": "ref",
+          "ref": "nNlWm",
+          "name": "Page return navigation",
+          "variant": {
+            "device": "mobile"
+          },
+          "width": "fill_container"
         },
         {
           "id": "P2gUq",
@@ -3943,6 +3978,16 @@
           ]
         },
         {
+          "id": "H0WsVc",
+          "type": "ref",
+          "ref": "nNlWm",
+          "name": "Page return navigation",
+          "variant": {
+            "device": "desktop"
+          },
+          "width": "fill_container"
+        },
+        {
           "id": "mG7P0",
           "type": "ref",
           "ref": "IIOZE",
@@ -4133,6 +4178,16 @@
           ]
         },
         {
+          "id": "D0TIXw",
+          "type": "ref",
+          "ref": "nNlWm",
+          "name": "Page return navigation",
+          "variant": {
+            "device": "mobile"
+          },
+          "width": "fill_container"
+        },
+        {
           "id": "RN9ak",
           "type": "ref",
           "ref": "KeufM",
@@ -4259,41 +4314,6 @@
               }
             }
           ]
-        },
-        {
-          "type": "frame",
-          "id": "l3HWTq",
-          "name": "Menu / Journalist identity",
-          "width": "fill_container",
-          "layout": "vertical",
-          "gap": 24,
-          "padding": [
-            24,
-            24,
-            32,
-            24
-          ],
-          "children": [
-            {
-              "type": "rectangle",
-              "id": "xM0yM",
-              "name": "Hairline divider",
-              "fill": "$rule",
-              "width": "fill_container",
-              "height": 1
-            },
-            {
-              "type": "text",
-              "id": "JUAWJ",
-              "name": "Journalist identity",
-              "fill": "$sage",
-              "content": "RYOSUKE KONDO / JOURNALIST",
-              "lineHeight": 1.3333333333333333,
-              "fontFamily": "$body-font",
-              "fontSize": 12,
-              "fontWeight": "normal"
-            }
-          ]
         }
       ]
     },
@@ -4342,6 +4362,16 @@
           "type": "ref",
           "ref": "PuHJF",
           "name": "Contact / Public channels",
+          "variant": {
+            "device": "desktop"
+          },
+          "width": "fill_container"
+        },
+        {
+          "id": "aNSo3",
+          "type": "ref",
+          "ref": "nNlWm",
+          "name": "Page return navigation",
           "variant": {
             "device": "desktop"
           },
@@ -4401,6 +4431,16 @@
           "type": "ref",
           "ref": "PuHJF",
           "name": "Contact / Public channels",
+          "variant": {
+            "device": "mobile"
+          },
+          "width": "fill_container"
+        },
+        {
+          "id": "c3KIcE",
+          "type": "ref",
+          "ref": "nNlWm",
+          "name": "Page return navigation",
           "variant": {
             "device": "mobile"
           },
@@ -5061,7 +5101,7 @@
                       "id": "LApIB",
                       "name": "Label",
                       "fill": "$forest",
-                      "content": "View All Reports",
+                      "content": "View Reports",
                       "lineHeight": 1.3333333333333333,
                       "fontFamily": "$body-font",
                       "fontSize": 15,
@@ -5103,7 +5143,7 @@
                       "id": "ugaEH",
                       "name": "Label",
                       "fill": "$forest",
-                      "content": "View All Reports",
+                      "content": "View Reports",
                       "lineHeight": 1.3333333333333333,
                       "fontFamily": "$body-font",
                       "fontSize": 15,
@@ -5147,7 +5187,7 @@
                       "id": "PfMHq",
                       "name": "Label",
                       "fill": "$forest",
-                      "content": "View All Reports",
+                      "content": "View Reports",
                       "lineHeight": 1.3333333333333333,
                       "fontFamily": "$body-font",
                       "fontSize": 15,
@@ -5189,7 +5229,7 @@
                       "id": "AaSRl",
                       "name": "Label",
                       "fill": "$forest",
-                      "content": "View All Reports",
+                      "content": "View Reports",
                       "lineHeight": 1.3333333333333333,
                       "fontFamily": "$body-font",
                       "fontSize": 15,
@@ -5636,16 +5676,20 @@
             {
               "type": "variants",
               "id": "hRaUk",
-              "name": "Text Link / State",
+              "name": "Text Link / Direction and State",
               "reusable": {
                 "state": [
                   "default",
                   "hover",
                   "focus"
+                ],
+                "direction": [
+                  "forward",
+                  "back"
                 ]
               },
               "width": "fill_container",
-              "gap": 48,
+              "gap": 24,
               "padding": 4,
               "children": [
                 {
@@ -5654,7 +5698,8 @@
                   "name": "Text Link / default",
                   "context": "Single anchor. Always underlined. Hover color transitions over 150ms; focus-visible has 2px gold outline. No movement or layout change.",
                   "reusable": {
-                    "state": "default"
+                    "state": "default",
+                    "direction": "forward"
                   },
                   "height": 44,
                   "padding": [
@@ -5682,7 +5727,8 @@
                   "name": "Text Link / hover",
                   "context": "Single anchor. Always underlined. Hover color transitions over 150ms; focus-visible has 2px gold outline. No movement or layout change.",
                   "reusable": {
-                    "state": "hover"
+                    "state": "hover",
+                    "direction": "forward"
                   },
                   "height": 44,
                   "padding": [
@@ -5710,7 +5756,8 @@
                   "name": "Text Link / focus",
                   "context": "Single anchor. Always underlined. Hover color transitions over 150ms; focus-visible has 2px gold outline. No movement or layout change.",
                   "reusable": {
-                    "state": "focus"
+                    "state": "focus",
+                    "direction": "forward"
                   },
                   "height": 44,
                   "stroke": "$gold",
@@ -5728,6 +5775,135 @@
                       "name": "Label",
                       "fill": "$gold",
                       "content": "Read Full Vision →",
+                      "lineHeight": 1.3125,
+                      "fontFamily": "$body-font",
+                      "fontSize": 16,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "bIrDM",
+                  "name": "Text Link / Back / default",
+                  "context": "Single background-free return anchor with a separate leading left arrow. 16px regular Noto Serif, 44px target; hover/focus follow the shared Text Link states.",
+                  "reusable": {
+                    "state": "default",
+                    "direction": "back"
+                  },
+                  "height": 44,
+                  "gap": 8,
+                  "padding": [
+                    0,
+                    12
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "WozTT",
+                      "name": "Navigation arrow",
+                      "context": "Decorative back arrow before the link label; aria-hidden in eventual HTML.",
+                      "fill": "$ivory",
+                      "content": "←",
+                      "lineHeight": 1.3125,
+                      "fontFamily": "$body-font",
+                      "fontSize": 16,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "ZlCKm",
+                      "name": "Label",
+                      "fill": "$ivory",
+                      "content": "Back to Home",
+                      "lineHeight": 1.3125,
+                      "fontFamily": "$body-font",
+                      "fontSize": 16,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "C3dN73",
+                  "name": "Text Link / Back / hover",
+                  "context": "Single background-free return anchor with a separate leading left arrow. 16px regular Noto Serif, 44px target; hover/focus follow the shared Text Link states.",
+                  "reusable": {
+                    "state": "hover",
+                    "direction": "back"
+                  },
+                  "height": 44,
+                  "gap": 8,
+                  "padding": [
+                    0,
+                    12
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "OdR9q",
+                      "name": "Navigation arrow",
+                      "context": "Decorative back arrow before the link label; aria-hidden in eventual HTML.",
+                      "fill": "$gold",
+                      "content": "←",
+                      "lineHeight": 1.3125,
+                      "fontFamily": "$body-font",
+                      "fontSize": 16,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "ttQjn",
+                      "name": "Label",
+                      "fill": "$gold",
+                      "content": "Back to Home",
+                      "lineHeight": 1.3125,
+                      "fontFamily": "$body-font",
+                      "fontSize": 16,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "QHbO9",
+                  "name": "Text Link / Back / focus",
+                  "context": "Single background-free return anchor with a separate leading left arrow. 16px regular Noto Serif, 44px target; hover/focus follow the shared Text Link states.",
+                  "reusable": {
+                    "state": "focus",
+                    "direction": "back"
+                  },
+                  "height": 44,
+                  "stroke": "$gold",
+                  "strokeWidth": 2,
+                  "strokeAlignment": "outer",
+                  "gap": 8,
+                  "padding": [
+                    0,
+                    12
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "UjP47",
+                      "name": "Navigation arrow",
+                      "context": "Decorative back arrow before the link label; aria-hidden in eventual HTML.",
+                      "fill": "$gold",
+                      "content": "←",
+                      "lineHeight": 1.3125,
+                      "fontFamily": "$body-font",
+                      "fontSize": 16,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "HI7MW",
+                      "name": "Label",
+                      "fill": "$gold",
+                      "content": "Back to Home",
                       "lineHeight": 1.3125,
                       "fontFamily": "$body-font",
                       "fontSize": 16,
@@ -9360,6 +9536,78 @@
                   ]
                 }
               ]
+            },
+            {
+              "type": "variants",
+              "id": "nNlWm",
+              "name": "Page Return / Device",
+              "context": "Template navigation for all five header destinations: Vision, Reports, Gallery, About and Contact, including archive empty states. Insert once after main content and before the footer. Native link to /, not history.back. Excludes Home, article details (Back to Reports) and 404 (existing recovery). Source owns responsive gutters and spacing; link states inherit from Text Link.",
+              "reusable": {
+                "device": [
+                  "desktop",
+                  "mobile"
+                ]
+              },
+              "width": "fill_container",
+              "gap": 24,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "I87Ba",
+                  "name": "Page Return / desktop",
+                  "reusable": {
+                    "device": "desktop"
+                  },
+                  "width": "fill_container",
+                  "padding": [
+                    48,
+                    120,
+                    0,
+                    120
+                  ],
+                  "children": [
+                    {
+                      "id": "r8eWVm",
+                      "type": "ref",
+                      "ref": "hRaUk",
+                      "name": "Back to Home / Text link",
+                      "variant": {
+                        "state": "default",
+                        "direction": "back"
+                      },
+                      "context": "Single return anchor to /. Leading left arrow, regular Noto Serif and shared default/hover/focus states. No background."
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "gTSOB",
+                  "name": "Page Return / mobile",
+                  "reusable": {
+                    "device": "mobile"
+                  },
+                  "width": 390,
+                  "padding": [
+                    32,
+                    24,
+                    0,
+                    24
+                  ],
+                  "children": [
+                    {
+                      "id": "Z00la",
+                      "type": "ref",
+                      "ref": "hRaUk",
+                      "name": "Back to Home / Text link",
+                      "variant": {
+                        "state": "default",
+                        "direction": "back"
+                      },
+                      "context": "Single return anchor to /. Leading left arrow, regular Noto Serif and shared default/hover/focus states. No background."
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }
@@ -10929,6 +11177,75 @@
                       ]
                     }
                   ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "variants",
+          "id": "ASDrE",
+          "name": "Profile Name / Device",
+          "context": "Secondary profile identity, not a page/display heading. PC 32px and mobile 24px Playfair Display Bold, with restrained tracking. Page instances override content only; shared source owns typography.",
+          "reusable": {
+            "device": [
+              "desktop",
+              "mobile"
+            ]
+          },
+          "width": "fill_container",
+          "gap": 24,
+          "children": [
+            {
+              "type": "frame",
+              "id": "dnpcl",
+              "name": "Profile Name / desktop",
+              "reusable": {
+                "device": "desktop"
+              },
+              "width": "fill_container",
+              "layout": "vertical",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "iX7Vm",
+                  "name": "Profile name",
+                  "fill": "$ivory",
+                  "content": "RYOSUKE KONDO",
+                  "lineHeight": 1.4,
+                  "fontFamily": "$editorial",
+                  "fontSize": 32,
+                  "fontWeight": "bold",
+                  "letterSpacing": -0.6
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "bKOme",
+              "name": "Profile Name / mobile",
+              "reusable": {
+                "device": "mobile"
+              },
+              "width": 390,
+              "layout": "vertical",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "V2ObmT",
+                  "name": "Profile name",
+                  "fill": "$ivory",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "RYOSUKE KONDO",
+                  "lineHeight": 1.4,
+                  "textAlign": "center",
+                  "fontFamily": "$editorial",
+                  "fontSize": 24,
+                  "fontWeight": "bold",
+                  "letterSpacing": -0.3
                 }
               ]
             }
